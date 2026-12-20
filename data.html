@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#f4f6f4">
+  <meta name="description" content="Экспорт и импорт объявлений Рядом в Excel."><title>Данные и Excel — Рядом</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="data">
+  <header class="site-header"><div class="container header-inner">
+    <a class="brand" href="index.html"><span class="brand-symbol"><img src="assets/logo.svg" alt="" width="29" height="29"></span><span><span class="brand-word">рядом<span>.</span></span><small class="brand-tagline">НАХОДКИ ПОБЛИЗОСТИ</small></span></a>
+    <nav class="main-nav" aria-label="Основная навигация"><a href="index.html">Главная</a><a href="catalog.html">Каталог</a><a class="active" href="data.html">Excel</a><a href="about.html">О проекте</a><a href="help.html">Помощь</a></nav>
+    <div class="header-actions"><a class="icon-button" href="favorites.html" aria-label="Избранное" title="Избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 8.8c0 5.2-8.8 10-8.8 10s-8.8-4.8-8.8-10a4.8 4.8 0 0 1 8.8-2.7 4.8 4.8 0 0 1 8.8 2.7Z"/></svg><span class="favorite-count" id="favoriteCount">0</span></a><button class="button-primary" id="openCreate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>Разместить</button></div>
+  </div><nav class="mobile-nav"><a href="index.html">Главная</a><a href="catalog.html">Каталог</a><a href="favorites.html">Избранное</a><a class="active" href="data.html">Excel</a><a href="about.html">О проекте</a><a href="help.html">Помощь</a></nav></header>
+  <main>
+    <section class="container page-intro"><div class="breadcrumbs"><a href="index.html">Главная</a><span> / </span><span>Работа с данными</span></div><span class="eyebrow"><span class="eyebrow-dot"></span> Импорт и экспорт</span><h1>Объявления в Excel</h1><p>Скачайте текущий список объявлений в формате XLSX, отредактируйте его в Excel и загрузите обратно на сайт.</p></section>
+    <section class="container data-page-section">
+      <div class="data-stats"><article class="data-stat"><span>Всего объявлений</span><strong id="dataTotal">0</strong><small>Демо + добавленные вами</small></article><article class="data-stat"><span>Ваши объявления</span><strong id="dataCustom">0</strong><small>Сохранены в этом браузере</small></article><article class="data-stat"><span>Формат файла</span><strong>XLSX</strong><small>Также поддерживается CSV</small></article></div>
+      <div class="data-action-grid">
+        <article class="data-action-card"><div class="data-icon">↓</div><h2>Выгрузить в Excel</h2><p>Скачайте таблицу со всеми объявлениями. Город и район попадут в отдельные столбцы, чтобы данные было удобно сортировать и фильтровать.</p><button class="button-primary" id="exportExcel" type="button">Скачать .xlsx</button></article>
+        <article class="data-action-card"><div class="data-icon upload">↑</div><h2>Загрузить из Excel</h2><p>Импортируйте заполненный шаблон или ранее выгруженную таблицу. Новые строки добавятся, а объявления с существующим пользовательским ID обновятся.</p><label class="button-primary file-button" for="importExcel">Выбрать файл</label><input id="importExcel" type="file" accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv"><a class="data-template-link" href="assets/ryadom-excel-template.xlsx" download>Скачать пустой шаблон Excel →</a></article>
+      </div>
+      <div class="data-note"><strong>Как это работает на GitHub Pages</strong><p>Сайт формирует Excel-файл и скачивает его на ваш компьютер. После правок вы можете загрузить таблицу обратно. Но GitHub Pages не умеет автоматически записывать данные в один общий файл на сервере: каждый посетитель хранит свои объявления в своём браузере. Для общей базы, доступной всем пользователям, нужен backend и серверное хранилище.</p></div>
+      <div class="data-table-card"><div class="section-heading"><div><h2>Текущие объявления</h2><p>Первые восемь строк из локального каталога</p></div></div><div class="table-scroll"><table class="data-table"><thead><tr><th>Название</th><th>Цена</th><th>Категория</th><th>Местоположение</th></tr></thead><tbody id="dataPreview"></tbody></table></div></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container"><div class="footer-main"><div><a class="brand" href="index.html"><span class="brand-symbol"><img src="assets/logo.svg" alt="" width="29" height="29"></span><span><span class="brand-word">рядом<span>.</span></span><small class="brand-tagline">НАХОДКИ ПОБЛИЗОСТИ</small></span></a><div class="footer-caption">Находки, которые сближают.<br>Демонстрационная версия площадки объявлений.</div></div><div class="footer-links"><a href="index.html">Главная</a><a href="catalog.html">Каталог</a><a href="favorites.html">Избранное</a><a class="active" href="data.html">Работа с Excel</a><a href="about.html">О проекте</a><a href="help.html">Помощь</a></div></div><div class="footer-bottom"><span>© 2026 Рядом. Учебный проект.</span><span>Excel экспортируется локально в браузере.</span></div></div></footer>
+  <div id="appOverlays"></div><div class="toast" id="toast" role="status" aria-live="polite"></div><script src="app.js" defer></script>
+</body></html>

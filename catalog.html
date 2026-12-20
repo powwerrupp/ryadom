@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f6f4"><meta name="description" content="Каталог объявлений площадки Рядом — товары, услуги, транспорт и недвижимость.">
+  <title>Каталог объявлений — Рядом</title><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="catalog">
+  <header class="site-header"><div class="container header-inner">
+    <a class="brand" href="index.html"><span class="brand-symbol"><img src="assets/logo.svg" alt="" width="29" height="29"></span><span><span class="brand-word">рядом<span>.</span></span><small class="brand-tagline">НАХОДКИ ПОБЛИЗОСТИ</small></span></a>
+    <nav class="main-nav" aria-label="Основная навигация"><a href="index.html">Главная</a><a class="active" href="catalog.html">Каталог</a><a href="data.html">Excel</a><a href="about.html">О проекте</a><a href="help.html">Помощь</a></nav>
+    <div class="header-actions"><a class="icon-button" href="favorites.html" aria-label="Избранное" title="Избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 8.8c0 5.2-8.8 10-8.8 10s-8.8-4.8-8.8-10a4.8 4.8 0 0 1 8.8-2.7 4.8 4.8 0 0 1 8.8 2.7Z"/></svg><span class="favorite-count" id="favoriteCount">0</span></a><button class="button-primary" id="openCreate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>Разместить</button></div>
+  </div><nav class="mobile-nav"><a href="index.html">Главная</a><a class="active" href="catalog.html">Каталог</a><a href="favorites.html">Избранное</a><a href="data.html">Excel</a><a href="about.html">О проекте</a><a href="help.html">Помощь</a></nav></header>
+  <main>
+    <section class="container page-intro"><div class="breadcrumbs"><a href="index.html">Главная</a><span> / </span><span>Каталог</span></div><span class="eyebrow"><span class="eyebrow-dot"></span> Маркетплейс твоего города</span><h1>Каталог объявлений</h1><p>Просматривайте предложения, выбирайте категорию и сортируйте объявления по цене. В демоверсии представлены примеры товаров и услуг.</p></section>
+    <section class="container listings-section" style="padding-top:12px">
+      <div class="catalog-tools-panel">
+        <form class="catalog-search" id="catalogSearchForm"><input id="searchInput" type="search" placeholder="Поиск по объявлениям, товарам и услугам..." autocomplete="off"><button class="button-primary" type="submit">Найти</button></form>
+        <div class="category-chips" id="categoryChips">
+          <button class="category-chip active" data-category="Все">Все объявления</button><button class="category-chip" data-category="Транспорт">🚘 Транспорт</button><button class="category-chip" data-category="Недвижимость">🏡 Недвижимость</button><button class="category-chip" data-category="Электроника">📱 Электроника</button><button class="category-chip" data-category="Дом и интерьер">🛋️ Дом и интерьер</button><button class="category-chip" data-category="Одежда">👟 Одежда</button><button class="category-chip" data-category="Спорт и хобби">🚴 Спорт и хобби</button><button class="category-chip" data-category="Услуги">🧰 Услуги</button><button class="category-chip" data-category="Работа">💼 Работа</button><button class="category-chip" data-category="Другое">✳️ Другое</button>
+        </div>
+      </div>
+      <div class="catalog-filter-row"><div><div class="listing-count" id="listingCount"></div></div><div class="listing-tools"><select class="select-control" id="conditionFilter" aria-label="Состояние товара"><option value="">Любое состояние</option><option value="Новое">Новое</option><option value="Б/у">Б/у</option><option value="Хорошее">Хорошее</option></select><select class="select-control" id="sortFilter" aria-label="Сортировка"><option value="default">Сначала новые</option><option value="priceAsc">Сначала дешевле</option><option value="priceDesc">Сначала дороже</option><option value="title">По названию</option></select></div></div>
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container"><div class="footer-main"><div><a class="brand" href="index.html"><span class="brand-symbol"><img src="assets/logo.svg" alt="" width="29" height="29"></span><span><span class="brand-word">рядом<span>.</span></span><small class="brand-tagline">НАХОДКИ ПОБЛИЗОСТИ</small></span></a><div class="footer-caption">Находки, которые сближают.<br>Демонстрационная версия площадки объявлений.</div></div><div class="footer-links"><a href="index.html">Главная</a><a class="active" href="catalog.html">Каталог</a><a href="favorites.html">Избранное</a><a href="data.html">Работа с Excel</a><a href="about.html">О проекте</a><a href="help.html">Помощь</a></div></div><div class="footer-bottom"><span>© 2026 Рядом. Учебный проект.</span><span>Демо-сайт · Без регистрации и онлайн-оплаты</span></div></div></footer>
+  <div id="appOverlays"></div><div class="toast" id="toast" role="status" aria-live="polite"></div><script src="app.js" defer></script>
+</body></html>
